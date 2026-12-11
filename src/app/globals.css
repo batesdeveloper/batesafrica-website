@@ -1,0 +1,190 @@
+@import "tailwindcss";
+
+/* Brand tokens — keep in sync with packages/brand/src/index.ts */
+@theme {
+  --color-forest: #033823;
+  --color-forest-deep: #022618;
+  --color-forest-soft: #0b4a31;
+  --color-growth: #05a847;
+  --color-growth-text: #027a36;
+  --color-growth-soft: #e3f5ea;
+  --color-growth-on-dark: #5be08f;
+  --color-gold: #fbc02d;
+  --color-mist: #f3f6f4;
+  --color-ink: #0e1a14;
+  --color-ink-muted: #4a5a52;
+  --color-line: #dce3df;
+  --color-on-dark-muted: #c9d8cf;
+
+  --font-sans:
+    "Outfit Variable", "Outfit", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto,
+    sans-serif;
+
+  --radius-card: 22px;
+  --shadow-card: 0 1px 2px rgb(3 56 35 / 0.06), 0 12px 32px -12px rgb(3 56 35 / 0.18);
+  --shadow-lift: 0 2px 4px rgb(3 56 35 / 0.08), 0 24px 48px -16px rgb(3 56 35 / 0.28);
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    -webkit-text-size-adjust: 100%;
+  }
+  body {
+    @apply bg-white font-sans text-ink antialiased;
+    font-feature-settings: "ss01";
+  }
+  ::selection {
+    background: var(--color-growth-soft);
+    color: var(--color-forest);
+  }
+  :focus-visible {
+    outline: 3px solid var(--color-growth);
+    outline-offset: 3px;
+    border-radius: 6px;
+  }
+  /* Anchor targets clear the sticky header */
+  section[id] {
+    scroll-margin-top: 84px;
+  }
+}
+
+@utility container-page {
+  @apply mx-auto w-full max-w-[1200px] px-5 sm:px-8;
+}
+@utility eyebrow {
+  @apply inline-flex items-center gap-2 text-sm font-semibold tracking-wide text-growth-text uppercase;
+}
+@utility section-title {
+  @apply text-3xl leading-[1.1] font-extrabold tracking-[-0.02em] text-forest sm:text-4xl lg:text-5xl;
+  text-wrap: balance;
+}
+@utility lead {
+  @apply text-lg leading-relaxed text-ink-muted;
+  text-wrap: pretty;
+}
+@utility btn {
+  @apply inline-flex min-h-12 items-center justify-center gap-2 rounded-full px-6 text-base font-semibold transition-[background-color,color,transform,box-shadow] duration-200 select-none active:scale-[0.98];
+}
+@utility btn-primary {
+  @apply btn bg-growth text-forest-deep shadow-[0_8px_24px_-8px_rgb(5_168_71/0.6)] hover:bg-[#08b950];
+}
+@utility btn-dark {
+  @apply btn bg-forest text-white hover:bg-forest-soft;
+}
+@utility btn-ghost-dark {
+  @apply btn border border-white/25 text-white hover:border-white/60 hover:bg-white/5;
+}
+@utility btn-ghost {
+  @apply btn border border-line text-forest hover:border-forest/40 hover:bg-mist;
+}
+
+/* Scroll-triggered reveals: CSS only, no JS, no layout cost.
+   Supported browsers animate; others (and reduced motion) just show content. */
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    .reveal {
+      animation: reveal-up linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 40%;
+    }
+  }
+}
+@keyframes reveal-up {
+  from {
+    opacity: 0;
+    transform: translateY(28px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* Slow background drift for the hero glow */
+@media (prefers-reduced-motion: no-preference) {
+  .drift {
+    animation: drift 18s ease-in-out infinite alternate;
+  }
+}
+@keyframes drift {
+  from {
+    transform: translate3d(-4%, -2%, 0) scale(1);
+  }
+  to {
+    transform: translate3d(5%, 4%, 0) scale(1.08);
+  }
+}
+
+.bg-grid-dark {
+  background-image:
+    linear-gradient(to right, rgb(255 255 255 / 0.05) 1px, transparent 1px),
+    linear-gradient(to bottom, rgb(255 255 255 / 0.05) 1px, transparent 1px);
+  background-size: 56px 56px;
+}
+
+/* Native <details> FAQ: rotate the plus icon when open */
+details[open] > summary .faq-icon {
+  transform: rotate(45deg);
+}
+summary::-webkit-details-marker {
+  display: none;
+}
+
+/* ───────── Motion graphics (all disabled under prefers-reduced-motion) ───────── */
+@media (prefers-reduced-motion: no-preference) {
+  /* Hero copy entrance: pure CSS, runs before JS loads */
+  .enter {
+    animation: enter-up 0.7s cubic-bezier(0.22, 1, 0.36, 1) both;
+    animation-delay: var(--d, 0ms);
+  }
+  /* Infinite brand strip */
+  .marquee-track {
+    animation: marquee 45s linear infinite;
+  }
+  .marquee:hover .marquee-track,
+  .marquee:focus-within .marquee-track {
+    animation-play-state: paused;
+  }
+  /* Gentle floating for phone mockups */
+  .float-soft {
+    animation: float-soft 7s ease-in-out infinite;
+    animation-delay: var(--d, 0ms);
+  }
+  /* Live-status dot */
+  .live-dot::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: 9999px;
+    background: inherit;
+    animation: ping 1.8s cubic-bezier(0, 0, 0.2, 1) infinite;
+  }
+}
+@keyframes enter-up {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+}
+@keyframes marquee {
+  to {
+    transform: translateX(-50%);
+  }
+}
+@keyframes float-soft {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-10px);
+  }
+}
+@keyframes ping {
+  75%,
+  100% {
+    transform: scale(2.4);
+    opacity: 0;
+  }
+}
