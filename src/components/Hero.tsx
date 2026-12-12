@@ -11,7 +11,13 @@ const promises = [
   "Real people in support",
 ];
 
-export function Hero({ images }: { images: Record<string, string> }) {
+export function Hero({
+  images,
+  usdtLogo = null,
+}: {
+  images: Record<string, string>;
+  usdtLogo?: string | null;
+}) {
   return (
     <section
       id="top"
@@ -55,7 +61,7 @@ export function Hero({ images }: { images: Record<string, string> }) {
             ))}
           </ul>
         </div>
-        <HeroStage images={images} />
+        <HeroStage images={images} usdtLogo={usdtLogo} />
       </div>
     </section>
   );

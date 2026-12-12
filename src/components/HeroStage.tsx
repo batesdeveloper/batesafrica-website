@@ -1,6 +1,7 @@
 "use client";
 
 import { motion } from "motion/react";
+import Image from "next/image";
 import { BrandBubble } from "./BrandBubble";
 import { Icon } from "./Icon";
 import { Phone } from "./Phone";
@@ -16,7 +17,13 @@ const bubbles = [
 ];
 
 /** The hero's memorable moment: the app rises in, cards gather around it, a payout lands. */
-export function HeroStage({ images }: { images: Record<string, string> }) {
+export function HeroStage({
+  images,
+  usdtLogo = null,
+}: {
+  images: Record<string, string>;
+  usdtLogo?: string | null;
+}) {
   return (
     <div
       className="relative mx-auto h-[560px] w-full max-w-[520px] sm:h-[640px]"
@@ -81,7 +88,17 @@ export function HeroStage({ images }: { images: Record<string, string> }) {
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.6, delay: 1.9 }}
       >
-        <span className="text-base font-extrabold">₮</span>
+        {usdtLogo ? (
+          <Image
+            src={usdtLogo}
+            alt=""
+            width={22}
+            height={22}
+            className="size-[22px] rounded-full"
+          />
+        ) : (
+          <span className="text-base font-extrabold">₮</span>
+        )}
         <span className="text-xs font-semibold">USDT ⇄ Naira</span>
       </motion.div>
     </div>

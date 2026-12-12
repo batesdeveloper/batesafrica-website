@@ -15,6 +15,8 @@ Examples: `amazon-us.webp`, `amazon-uk.webp`, `steam.png`, `google-play-us.webp`
 
 **USDT logo:** `public/brand/usdt.svg` (or .png) replaces the ₮ token on the USDT card.
 
+**Store buttons:** `public/brand/app-store-badge.png` (Apple's official badge) and `public/brand/google-play-icon.png`. Replace the badge with Apple's high-resolution SVG from developer.apple.com/app-store/marketing/guidelines when you can; the current file is small and looks soft on sharp screens. Add the store links in `src/components/StoreButtons.tsx` once the app is published.
+
 ## Use only images you're allowed to use
 
 Brand card artwork and the Tether/USDT logo are trademarks of their owners. Get them from an official source that permits your use: the brand's or Tether's media/brand-assets page and its usage guidelines, your gift-card vendor or distributor (resellers often receive approved artwork), or written permission. Record where each file came from in `MEDIA-SOURCES.md`.

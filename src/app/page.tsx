@@ -41,7 +41,7 @@ export default async function Home() {
     <>
       <Header />
       <main id="main">
-        <Hero images={images} />
+        <Hero images={images} usdtLogo={usdtLogo()} />
         <BrandMarquee images={images} />
         <Products images={images} usdtLogo={usdtLogo()} />
         <Rates images={images} rates={rates} />
