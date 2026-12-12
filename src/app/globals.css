@@ -53,10 +53,10 @@
   @apply mx-auto w-full max-w-[1200px] px-5 sm:px-8;
 }
 @utility eyebrow {
-  @apply inline-flex items-center gap-2 text-sm font-semibold tracking-wide text-growth-text uppercase;
+  @apply inline-flex items-center gap-2 text-[15px] font-semibold text-growth-text;
 }
 @utility section-title {
-  @apply text-3xl leading-[1.1] font-extrabold tracking-[-0.02em] text-forest sm:text-4xl lg:text-5xl;
+  @apply text-[2rem] leading-[1.05] font-extrabold tracking-[-0.03em] text-forest sm:text-[2.6rem] lg:text-[3.25rem];
   text-wrap: balance;
 }
 @utility lead {
@@ -64,7 +64,7 @@
   text-wrap: pretty;
 }
 @utility btn {
-  @apply inline-flex min-h-12 items-center justify-center gap-2 rounded-full px-6 text-base font-semibold transition-[background-color,color,transform,box-shadow] duration-200 select-none active:scale-[0.98];
+  @apply inline-flex min-h-12 items-center justify-center gap-2 rounded-xl px-6 text-base font-semibold transition-[background-color,color,transform,box-shadow] duration-200 select-none active:scale-[0.98];
 }
 @utility btn-primary {
   @apply btn bg-growth text-forest-deep shadow-[0_8px_24px_-8px_rgb(5_168_71/0.6)] hover:bg-[#08b950];
@@ -187,4 +187,9 @@ summary::-webkit-details-marker {
     transform: scale(2.4);
     opacity: 0;
   }
+}
+
+/* Soft colour glows behind light sections (decorative) */
+@utility glow {
+  @apply pointer-events-none absolute rounded-full blur-[90px];
 }

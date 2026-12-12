@@ -17,6 +17,12 @@ State the objective, approach, risks and acceptance criteria. After changing: ru
 - Weaken security headers or the CSP in `next.config.ts` to make something work.
 - Commit secrets or `.env` files.
 
+## Design rules (owner's checklist, 2026-12-12)
+
+No purple or decorative gradients, no gradient washes or blurred glow blobs. No vague hero text. No fake reviews, testimonials, user counts, volume figures or animated counters. Keep motion to the hero moment and user-triggered interactions; no scroll-reveal on every section, no cursor-following effects. Buttons are rounded rectangles (rounded-xl), not pills. No emoji as icons. No em dashes in visible copy. No AI-generated images and no "made with AI" tags. Write plain, specific copy. Keep the favicon, Terms, Privacy and Risk pages, and serve the site on the custom domain.
+
+The `apple-design` skill (`.claude/skills/apple-design`) is installed for design reviews and contrast checks: `node .claude/skills/apple-design/scripts/contrast.mjs --fg "#033823" --bg "#FFFFFF"`.
+
 ## Always
 
 - TypeScript strict; no `any`.

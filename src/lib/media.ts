@@ -31,7 +31,3 @@ export function cardImage(brand: string, region: string): string | null {
 }
 
 export const usdtLogo = () => findImage("brand/usdt");
-export const heroCardImages = (): [string | null, string | null] => [
-  findImage("hero/card-1"),
-  findImage("hero/card-2"),
-];

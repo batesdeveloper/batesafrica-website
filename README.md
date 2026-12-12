@@ -28,9 +28,9 @@ The website never calls the backend. It links people to the app. Brand colours a
 
 ```
 src/app/            layout, homepage, legal pages, robots, sitemap, manifest, icon
-src/components/     one file per section (Hero, HowItWorks, Marketplace, Usdt, WhyBates, AppPreview, Security, Faq, CtaBand, Footer)
-src/content/        site.ts (business details), cards.ts (gift card list), faq.ts
-src/lib/            media.ts (finds real card images), useReducedMotionSafe.ts
+src/components/     one file per section (Hero, BrandMarquee, Products, Rates, Features, HowItWorks, Security, Faq, Download, Footer) plus Phone, screens, BrandBubble, StoreButtons
+src/content/        site.ts (business details), cards.ts (gift card list), faq.ts, legal.ts (draft Terms, Privacy, Risk)
+src/lib/            media.ts (finds real card images), rates.ts (live rates from RATES_API_URL), useReducedMotionSafe.ts
 src/brand/          tokens.ts (brand colours, copy of the platform's packages/brand)
 public/             og.png (social share image), brand/bates-mark.svg
 ```
@@ -39,7 +39,9 @@ public/             og.png (social share image), brand/bates-mark.svg
 
 - [ ] `src/content/site.ts`: real company name, RC number, address, support email/phone, social links (only verified details)
 - [ ] `src/content/cards.ts`: confirm the brand/region list with the vendor; remove anything not supported
-- [ ] Legal pages: counsel-written Terms, Privacy Policy (NDPA 2023), Risk Disclosure
+- [ ] Legal pages: drafts are in `src/content/legal.ts`; a lawyer must review them and fill the `[ ]` gaps
+- [ ] Live rates: set `RATES_API_URL` once the backend serves rates (format in `src/lib/rates.ts`)
+- [ ] Custom domain: add it in Vercel and set `NEXT_PUBLIC_SITE_URL`
 - [ ] Set `NEXT_PUBLIC_SITE_URL` to the real domain (used for canonical URLs, sitemap, Open Graph)
 - [ ] Add real card images and the USDT logo (official, permitted files only): see `MEDIA.md`. Missing images fall back to the designed tiles automatically.
 

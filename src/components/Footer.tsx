@@ -6,9 +6,9 @@ const columns = [
   {
     title: "Product",
     links: [
-      { href: "/#gift-cards", label: "Gift cards" },
-      { href: "/#usdt", label: "USDT" },
-      { href: "/#app", label: "The app" },
+      { href: "/#products", label: "Products" },
+      { href: "/#rates", label: "Rates" },
+      { href: "/#download", label: "The app" },
       { href: "/#how-it-works", label: "How it works" },
     ],
   },
@@ -52,7 +52,7 @@ export function Footer() {
               <li key={s.label}>
                 <a
                   href={s.href}
-                  className="inline-flex min-h-11 items-center rounded-full border border-white/15 px-4 text-sm text-on-dark-muted hover:border-white/40 hover:text-white"
+                  className="inline-flex min-h-11 items-center rounded-xl border border-white/15 px-4 text-sm text-on-dark-muted hover:border-white/40 hover:text-white"
                 >
                   {s.label}
                 </a>
@@ -63,7 +63,7 @@ export function Footer() {
         <nav aria-label="Footer" className="grid grid-cols-2 gap-8 sm:grid-cols-3">
           {columns.map((c) => (
             <div key={c.title}>
-              <h2 className="text-sm font-bold tracking-wide text-white uppercase">{c.title}</h2>
+              <h2 className="text-[15px] font-bold text-white">{c.title}</h2>
               <ul className="mt-4 space-y-1">
                 {c.links.map((l) => (
                   <li key={l.label}>

@@ -10,7 +10,7 @@ const siteUrl = process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000";
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
   title: {
-    default: "Bates — Buy and sell gift cards. Trade USDT.",
+    default: "Bates: buy and sell gift cards, trade USDT",
     template: "%s · Bates",
   },
   description: site.description,
@@ -26,7 +26,7 @@ export const metadata: Metadata = {
   openGraph: {
     type: "website",
     siteName: "Bates",
-    title: "Bates — Buy and sell gift cards. Trade USDT.",
+    title: "Bates: buy and sell gift cards, trade USDT",
     description: site.description,
     locale: "en_NG",
     images: [{ url: "/og.png", width: 1200, height: 630, alt: "Bates" }],

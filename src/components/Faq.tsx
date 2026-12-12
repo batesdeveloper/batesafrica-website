@@ -5,19 +5,16 @@ export function Faq() {
   return (
     <section id="faq" className="bg-mist py-20 sm:py-28">
       <div className="container-page grid gap-12 lg:grid-cols-[0.8fr_1.5fr]">
-        <div className="reveal">
-          <p className="eyebrow">FAQ</p>
-          <h2 className="section-title mt-3">Questions, answered</h2>
+        <div>
+          <h2 className="section-title">Questions, answered</h2>
           <p className="lead mt-4">
             Can&apos;t find what you need? Reach our support team using the details below.
           </p>
         </div>
         <div className="space-y-10">
           {faqGroups.map((g) => (
-            <div key={g.title} className="reveal">
-              <h3 className="text-sm font-bold tracking-wide text-growth-text uppercase">
-                {g.title}
-              </h3>
+            <div key={g.title}>
+              <h3 className="text-[17px] font-bold text-growth-text">{g.title}</h3>
               <div className="mt-3 divide-y divide-line overflow-hidden rounded-[var(--radius-card)] bg-white shadow-[var(--shadow-card)]">
                 {g.items.map((f) => (
                   <details key={f.q} className="group">

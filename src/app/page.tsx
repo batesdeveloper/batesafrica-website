@@ -1,18 +1,18 @@
-import { AppPreview } from "@/components/AppPreview";
 import { BrandMarquee } from "@/components/BrandMarquee";
-import { CtaBand } from "@/components/CtaBand";
+import { Download } from "@/components/Download";
 import { Faq } from "@/components/Faq";
+import { Features } from "@/components/Features";
 import { Footer } from "@/components/Footer";
 import { Header } from "@/components/Header";
 import { Hero } from "@/components/Hero";
 import { HowItWorks } from "@/components/HowItWorks";
-import { Marketplace } from "@/components/Marketplace";
+import { Products } from "@/components/Products";
+import { Rates } from "@/components/Rates";
 import { Security } from "@/components/Security";
-import { Usdt } from "@/components/Usdt";
-import { WhyBates } from "@/components/WhyBates";
 import { giftCards } from "@/content/cards";
 import { faqGroups } from "@/content/faq";
-import { cardImage, heroCardImages, usdtLogo } from "@/lib/media";
+import { cardImage, usdtLogo } from "@/lib/media";
+import { getRates } from "@/lib/rates";
 
 const faqJsonLd = {
   "@context": "https://schema.org",
@@ -26,8 +26,8 @@ const faqJsonLd = {
   ),
 };
 
-export default function Home() {
-  // Owner-supplied images found in /public (see apps/web/MEDIA.md). Missing ones fall back to designed tiles.
+export default async function Home() {
+  // Owner-supplied card images in /public/cards (see MEDIA.md). Missing ones fall back to monograms.
   const images: Record<string, string> = {};
   for (const c of giftCards) {
     for (const r of c.regions) {
@@ -35,23 +35,21 @@ export default function Home() {
       if (src) images[`${c.brand}|${r}`] = src;
     }
   }
-  const usdt = usdtLogo();
-  const heroCards = heroCardImages();
+  const rates = await getRates();
 
   return (
     <>
       <Header />
       <main id="main">
-        <Hero cardImages={heroCards} usdtLogo={usdt} />
-        <BrandMarquee />
-        <HowItWorks />
-        <Marketplace images={images} />
-        <Usdt logo={usdt} />
-        <WhyBates />
-        <AppPreview />
+        <Hero images={images} />
+        <BrandMarquee images={images} />
+        <Products images={images} usdtLogo={usdtLogo()} />
+        <Rates images={images} rates={rates} />
+        <Features />
+        <HowItWorks images={images} />
         <Security />
         <Faq />
-        <CtaBand />
+        <Download images={images} />
       </main>
       <Footer />
       <script
